@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptPilot — AI Image & Video Prompt Generator</title>
+    <!-- Google Font for headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo-link" aria-label="PromptPilot Home">
+                <img src="/assets/images/promptpilot-logo.svg" alt="PromptPilot Logo" class="nav-logo-img" referrerpolicy="no-referrer">
+            </a>
+            <nav class="nav-links" id="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#prompts" class="nav-link">Prompts</a>
+                <a href="#how-it-works" class="nav-link">How it works</a>
+            </nav>
+            <div class="nav-actions">
+                <button id="settings-btn" class="btn-secondary btn-sm" aria-label="Open Settings">API Settings</button>
+                <button id="theme-toggle" class="btn-icon" aria-label="Toggle dark/light theme">
+                    <!-- Sun icon -->
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <!-- Moon icon -->
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <button id="menu-btn" class="menu-btn" aria-label="Toggle mobile menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- 1. Hero Section -->
+        <section id="home" class="hero section-animate">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Craft Perfect AI Prompts in Seconds</h1>
+                    <p class="hero-subtitle">
+                        Discover trending creative ideas and copy-ready prompts for Midjourney, Flow, Veo, Sora, Runway, Leonardo, and more. Powered by OpenRouter AI.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#prompts" class="btn btn-primary">Browse Prompts</a>
+                        <button id="hero-generate-btn" class="btn btn-accent">Generate New Prompts</button>
+                    </div>
+                </div>
+
+                <!-- Professional Live Interactive Preview Card -->
+                <div class="hero-preview-card" aria-label="Live prompt preview">
+                    <div class="preview-card-top">
+                        <div class="preview-dots">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                        </div>
+                        <div class="preview-title-bar">PromptPilot Studio Live Preview</div>
+                    </div>
+                    <div class="preview-card-body">
+                        <div class="preview-tag-row">
+                            <span class="preview-genre" id="preview-genre">Cyberpunk</span>
+                            <span class="preview-tool" id="preview-tool">Midjourney v6</span>
+                        </div>
+                        <p class="preview-text" id="preview-prompt-text">Wide-angle cinematic shot of a rainy neo-Tokyo back alley at midnight, glowing neon holographic signs reflecting in puddles, cyberpunk street vendor, 8k resolution.</p>
+                        <div class="preview-action-row">
+                            <span class="preview-status" id="preview-status">Ready to copy</span>
+                            <button class="btn btn-sm btn-accent" id="preview-copy-btn">Quick Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Cards below Hero -->
+            <div class="container features-grid">
+                <div class="feature-card section-animate">
+                    <div class="feature-icon">⚡</div>
+                    <h3>One-Click Copy</h3>
+                    <p>Instantly copy detailed prompts to your clipboard with instant visual feedback.</p>
+                </div>
+                <div class="feature-card section-animate" style="animation-delay: 0.1s;">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Image &amp; Video</h3>
+                    <p>Dedicated collections for both stunning static art and cinematic motion AI tools.</p>
+                </div>
+                <div class="feature-card section-animate" style="animation-delay: 0.2s;">
+                    <div class="feature-icon">✦</div>
+                    <h3>AI-Powered Freshness</h3>
+                    <p>Generate brand new unique prompts on demand using OpenRouter API.</p>
+                </div>
+                <div class="feature-card section-animate" style="animation-delay: 0.3s;">
+                    <div class="feature-icon">📂</div>
+                    <h3>All Genres</h3>
+                    <p>Over 40 curated categories from Cinematic and Cyberpunk to Anime and Minimal.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Prompts Section -->
+        <section id="prompts" class="prompts-section section-animate">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Explore AI Prompts</h2>
+                    <p>Filter by type, genre, or search keywords to find your next creation.</p>
+                </div>
+
+                <!-- Type Tabs -->
+                <div class="tab-container" role="tablist">
+                    <button class="tab-btn active" role="tab" aria-selected="true" data-type="image">Image Prompts</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-type="video">Video Prompts</button>
+                </div>
+
+                <!-- Controls Bar (Search + AI Generate Button) -->
+                <div class="controls-bar">
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Search prompts by keyword..." aria-label="Search prompts">
+                    </div>
+                    <button id="ai-generate-btn" class="btn btn-accent">
+                        Generate with AI <span class="ai-badge-icon">✦</span>
+                    </button>
+                </div>
+
+                <!-- Genre Filter Chips -->
+                <div class="chips-container" id="genre-chips" role="region" aria-label="Genre Filters">
+                    <button class="chip active" data-genre="all">All</button>
+                    <button class="chip" data-genre="Funny">Funny</button>
+                    <button class="chip" data-genre="Cool">Cool</button>
+                    <button class="chip" data-genre="Aesthetic">Aesthetic</button>
+                    <button class="chip" data-genre="Cinematic">Cinematic</button>
+                    <button class="chip" data-genre="Anime">Anime</button>
+                    <button class="chip" data-genre="Fantasy">Fantasy</button>
+                    <button class="chip" data-genre="Sci-Fi">Sci-Fi</button>
+                    <button class="chip" data-genre="Horror">Horror</button>
+                    <button class="chip" data-genre="Nature">Nature</button>
+                    <button class="chip" data-genre="Cyberpunk">Cyberpunk</button>
+                    <button class="chip" data-genre="Vintage">Vintage</button>
+                    <button class="chip" data-genre="Minimal">Minimal</button>
+                    <button class="chip" data-genre="Food">Food</button>
+                    <button class="chip" data-genre="Fashion">Fashion</button>
+                    <button class="chip" data-genre="Animals">Animals</button>
+                </div>
+
+                <!-- Status notifications -->
+                <div id="status-message" class="status-message" hidden></div>
+
+                <!-- Prompt Cards Grid -->
+                <div class="prompts-grid" id="prompts-grid">
+                    <!-- Populated by script.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. How It Works Section -->
+        <section id="how-it-works" class="how-section section-animate">
+            <div class="container">
+                <div class="section-header">
+                    <h2>How It Works</h2>
+                    <p>Three simple steps to bring your vision to life.</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card section-animate">
+                        <div class="step-number">01</div>
+                        <h3>Pick a Genre</h3>
+                        <p>Browse through curated categories or search for specific styles like Cyberpunk, Cinematic, or Anime.</p>
+                    </div>
+                    <div class="step-card section-animate" style="animation-delay: 0.15s;">
+                        <div class="step-number">02</div>
+                        <h3>Copy the Prompt</h3>
+                        <p>Click the copy button on any prompt card to instantly save the detailed text to your clipboard.</p>
+                    </div>
+                    <div class="step-card section-animate" style="animation-delay: 0.3s;">
+                        <div class="step-number">03</div>
+                        <h3>Paste in Your AI Tool</h3>
+                        <p>Paste the prompt into Midjourney, Veo, Sora, Runway, or your preferred AI generator and create.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-left">
+                <span class="logo-footer">PromptPilot</span>
+                <p>Prompts are AI-generated and curated for creators.</p>
+            </div>
+            <div class="footer-right">
+                <p>&copy; 2026 PromptPilot. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Generation Options Modal -->
+    <div id="ai-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title" hidden>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="ai-modal-title">Generate AI Prompts</h3>
+                <button id="ai-modal-close" class="btn-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Customize your AI prompt generation by choosing a target genre and adding optional custom subject details.</p>
+                
+                <div class="form-group">
+                    <label for="ai-genre-select">Target Genre:</label>
+                    <select id="ai-genre-select" class="form-input">
+                        <option value="all">All Genres (Mixed)</option>
+                        <option value="Funny">Funny</option>
+                        <option value="Cool">Cool</option>
+                        <option value="Aesthetic">Aesthetic</option>
+                        <option value="Cinematic">Cinematic</option>
+                        <option value="Anime">Anime</option>
+                        <option value="Fantasy">Fantasy</option>
+                        <option value="Sci-Fi">Sci-Fi</option>
+                        <option value="Horror">Horror</option>
+                        <option value="Nature">Nature</option>
+                        <option value="Cyberpunk">Cyberpunk</option>
+                        <option value="Vintage">Vintage</option>
+                        <option value="Minimal">Minimal</option>
+                        <option value="Food">Food</option>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Animals">Animals</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="ai-custom-input">Additional Info / Subject (Optional):</label>
+                    <textarea id="ai-custom-input" class="form-input" rows="3" placeholder="e.g., Cyberpunk samurai in neon rain, or cozy cabin in winter snow..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="ai-modal-submit" class="btn btn-accent">Generate 6 Prompts</button>
+                <button id="ai-modal-cancel" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal for OpenRouter API Key -->
+    <div id="settings-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">OpenRouter API Settings</h3>
+                <button id="modal-close" class="btn-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Enter your OpenRouter API key to enable live AI prompt generation. The key is securely saved in your browser's localStorage.</p>
+                <div class="form-group">
+                    <label for="api-key-input">OpenRouter API Key:</label>
+                    <input type="password" id="api-key-input" placeholder="sk-or-v1-..." class="form-input">
+                </div>
+                <p class="form-hint">Note: Student project implementation stores keys client-side. Production apps should use backend proxies.</p>
+            </div>
+            <div class="modal-footer">
+                <button id="save-key-btn" class="btn btn-primary">Save Key</button>
+                <button id="clear-key-btn" class="btn btn-danger">Clear Key</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
