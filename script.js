@@ -588,45 +588,55 @@ Each object must have these exact keys:
 // 7. Event Listeners & Navigation
 // ==========================================
 function setupEventListeners() {
-    themeToggleBtn.addEventListener('click', toggleTheme);
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', toggleTheme);
+    }
 
-    menuBtn.addEventListener('click', () => {
-        navLinks.classList.toggle('open');
-    });
+    if (menuBtn && navLinks) {
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+    }
 
     document.querySelectorAll('.nav-link').forEach(link => {
         link.addEventListener('click', () => {
-            navLinks.classList.remove('open');
+            if (navLinks) navLinks.classList.remove('open');
         });
     });
 
-    tabButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            tabButtons.forEach(b => {
-                b.classList.remove('active');
-                b.setAttribute('aria-selected', 'false');
+    if (tabButtons && tabButtons.length > 0) {
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabButtons.forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-selected', 'false');
+                });
+                btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
+                currentType = btn.getAttribute('data-type');
+                renderPrompts();
             });
-            btn.classList.add('active');
-            btn.setAttribute('aria-selected', 'true');
-            currentType = btn.getAttribute('data-type');
+        });
+    }
+
+    if (genreChipsContainer) {
+        genreChipsContainer.addEventListener('click', e => {
+            const chip = e.target.closest('.chip');
+            if (!chip) return;
+
+            genreChipsContainer.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            currentGenre = chip.getAttribute('data-genre');
             renderPrompts();
         });
-    });
+    }
 
-    genreChipsContainer.addEventListener('click', e => {
-        const chip = e.target.closest('.chip');
-        if (!chip) return;
-
-        genreChipsContainer.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
-        currentGenre = chip.getAttribute('data-genre');
-        renderPrompts();
-    });
-
-    searchInput.addEventListener('input', e => {
-        searchQuery = e.target.value.trim();
-        renderPrompts();
-    });
+    if (searchInput) {
+        searchInput.addEventListener('input', e => {
+            searchQuery = e.target.value.trim();
+            renderPrompts();
+        });
+    }
 
     const openAiModal = () => {
         if (aiGenreSelect) aiGenreSelect.value = currentGenre;
@@ -634,16 +644,19 @@ function setupEventListeners() {
         if (aiModal) aiModal.hidden = false;
     };
 
-    aiGenerateBtn.addEventListener('click', openAiModal);
+    if (aiGenerateBtn) {
+        aiGenerateBtn.addEventListener('click', openAiModal);
+    }
     if (heroGenerateBtn) {
         heroGenerateBtn.addEventListener('click', () => {
-            document.getElementById('prompts').scrollIntoView({ behavior: 'smooth' });
+            const promptsEl = document.getElementById('prompts');
+            if (promptsEl) promptsEl.scrollIntoView({ behavior: 'smooth' });
             openAiModal();
         });
     }
 
-    if (aiModalClose) aiModalClose.addEventListener('click', () => { aiModal.hidden = true; });
-    if (aiModalCancel) aiModalCancel.addEventListener('click', () => { aiModal.hidden = true; });
+    if (aiModalClose) aiModalClose.addEventListener('click', () => { if (aiModal) aiModal.hidden = true; });
+    if (aiModalCancel) aiModalCancel.addEventListener('click', () => { if (aiModal) aiModal.hidden = true; });
     if (aiModal) {
         aiModal.addEventListener('click', e => {
             if (e.target === aiModal) aiModal.hidden = true;
@@ -659,41 +672,51 @@ function setupEventListeners() {
         });
     }
 
-    settingsBtn.addEventListener('click', () => {
-        const savedKey = localStorage.getItem('promptpilot_apikey') || '';
-        apiKeyInput.value = savedKey;
-        settingsModal.hidden = false;
-    });
+    if (settingsBtn && settingsModal) {
+        settingsBtn.addEventListener('click', () => {
+            const savedKey = localStorage.getItem('promptpilot_apikey') || '';
+            if (apiKeyInput) apiKeyInput.value = savedKey;
+            settingsModal.hidden = false;
+        });
+    }
 
-    modalClose.addEventListener('click', () => {
-        settingsModal.hidden = true;
-    });
-
-    settingsModal.addEventListener('click', e => {
-        if (e.target === settingsModal) {
+    if (modalClose && settingsModal) {
+        modalClose.addEventListener('click', () => {
             settingsModal.hidden = true;
-        }
-    });
+        });
+    }
 
-    saveKeyBtn.addEventListener('click', () => {
-        const key = apiKeyInput.value.trim();
-        if (key) {
-            localStorage.setItem('promptpilot_apikey', key);
-            showStatus('OpenRouter API key saved successfully!');
+    if (settingsModal) {
+        settingsModal.addEventListener('click', e => {
+            if (e.target === settingsModal) {
+                settingsModal.hidden = true;
+            }
+        });
+    }
+
+    if (saveKeyBtn && apiKeyInput && settingsModal) {
+        saveKeyBtn.addEventListener('click', () => {
+            const key = apiKeyInput.value.trim();
+            if (key) {
+                localStorage.setItem('promptpilot_apikey', key);
+                showStatus('OpenRouter API key saved successfully!');
+                settingsModal.hidden = true;
+                setTimeout(() => showStatus(''), 3000);
+            } else {
+                alert('Please enter a valid API key.');
+            }
+        });
+    }
+
+    if (clearKeyBtn && apiKeyInput && settingsModal) {
+        clearKeyBtn.addEventListener('click', () => {
+            localStorage.removeItem('promptpilot_apikey');
+            apiKeyInput.value = '';
+            showStatus('OpenRouter API key cleared.');
             settingsModal.hidden = true;
             setTimeout(() => showStatus(''), 3000);
-        } else {
-            alert('Please enter a valid API key.');
-        }
-    });
-
-    clearKeyBtn.addEventListener('click', () => {
-        localStorage.removeItem('promptpilot_apikey');
-        apiKeyInput.value = '';
-        showStatus('OpenRouter API key cleared.');
-        settingsModal.hidden = true;
-        setTimeout(() => showStatus(''), 3000);
-    });
+        });
+    }
 }
 
 // ==========================================
