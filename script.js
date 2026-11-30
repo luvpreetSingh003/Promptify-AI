@@ -295,14 +295,20 @@ const previewPromptText = document.getElementById('preview-prompt-text');
 const previewStatus = document.getElementById('preview-status');
 const previewCopyBtn = document.getElementById('preview-copy-btn');
 
-// Initialize Application on DOM Content Loaded
-document.addEventListener('DOMContentLoaded', () => {
+// Initialize Application robustly
+function initApp() {
     initTheme();
     loadPrompts();
     setupEventListeners();
     setupScrollAnimations();
     initHeroPreviewCycle();
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+} else {
+    initApp();
+}
 
 // ==========================================
 // 1. Theme Management (Dark / Light)
